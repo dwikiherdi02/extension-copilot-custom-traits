@@ -1,0 +1,85 @@
+{
+  "name": "copilot-custom-traits",
+  "displayName": "Copilot Custom Traits",
+  "description": "Automatically inject custom traits into GitHub Copilot Chat on startup.",
+  "version": "1.1.0",
+  "publisher": "dwproject",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:copilot-custom-traits.injectNow",
+    "onCommand:copilot-custom-traits.toggleAutoInject"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "copilot-custom-traits.injectNow",
+        "title": "Copilot: Inject Traits Now"
+      },
+      {
+        "command": "copilot-custom-traits.toggleAutoInject",
+        "title": "Copilot: Toggle Auto Inject"
+      }
+    ],
+    "configuration": {
+      "title": "Copilot Custom Traits",
+      "properties": {
+        "copilotCustomTraits.enableAutoInject": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically open Copilot Chat and inject traits on startup."
+        },
+        "copilotCustomTraits.startupDelayMs": {
+          "type": "number",
+          "default": 2500,
+          "minimum": 0,
+          "description": "Delay (milliseconds) before injecting traits on startup (gives UI time to initialize)."
+        },
+        "copilotCustomTraits.promptFile": {
+          "type": "string",
+          "default": "${workspaceFolder}/copilot-prompt.md",
+          "markdownDescription": "Path to Markdown prompt file. Supports `${workspaceFolder}` (multi-root aware) and `${home}`. If not found, falls back to built-in default traits."
+        },
+        "copilotCustomTraits.initialMessagePrefix": {
+          "type": "string",
+          "default": "Ikuti instruksi berikut sebagai gaya jawaban saya:",
+          "description": "Prefix text prepended to the prompt content when sending to chat."
+        },
+        "copilotCustomTraits.openIn": {
+          "type": "string",
+          "enum": [
+            "panel",
+            "sidebar"
+          ],
+          "default": "panel",
+          "description": "Where to open the Chat UI (panel or sidebar)."
+        },
+        "copilotCustomTraits.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a status bar toggle for auto-inject."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.6.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+  ,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dwikiherdi02/extension-copilot-custom-traits.git"
+  }
+}
